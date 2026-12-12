@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">toketrope</string>
+    <string name="toke">TOKE</string>
+
+    <string name="state_ready">READY</string>
+    <string name="state_saving">SENDING</string>
+    <string name="state_retrying">RETRYING</string>
+    <string name="state_recorded">RECORDED</string>
+
+    <string name="detail_none">no taps yet</string>
+    <string name="detail_one_queued">one tap on its way</string>
+    <string name="detail_queued">%d taps on their way</string>
+
+    <string name="widget_saving">sending…</string>
+    <string name="widget_description">One tap records a toke.</string>
+</resources>

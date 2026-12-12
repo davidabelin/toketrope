@@ -1,0 +1,15 @@
+# Machine-specific and secret: SDK path, Apps Script URL + token, keystore passwords.
+local.properties
+
+# Build output and caches
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/

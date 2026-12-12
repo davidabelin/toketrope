@@ -1,0 +1,12 @@
+# Copy to local.properties (gitignored). Backslashes in Windows paths must be doubled or use forward slashes.
+sdk.dir=C:/Users/David/Documents/Computing/pixel/toolchain/android-sdk
+
+# Apps Script web-app URL (ends in /exec) and the TOKEN script property you set in Apps Script.
+toketrope.endpoint=https://script.google.com/macros/s/XXXXXXXX/exec
+toketrope.token=XXXXXXXX
+
+# Release signing. Keystore lives outside the repo.
+toketrope.storeFile=C:/Users/David/Documents/Computing/pixel/keys/toketrope.jks
+toketrope.storePassword=XXXXXXXX
+toketrope.keyAlias=toketrope
+toketrope.keyPassword=XXXXXXXX

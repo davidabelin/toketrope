@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Machine-specific values live in local.properties (gitignored); see local.properties.example.
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
+def local = { String key -> localProps.getProperty(key, '') }
+
+android {
+    namespace 'app.toketrope'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.toketrope'
+        minSdk 34
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+
+        buildConfigField 'String', 'ENDPOINT', "\"${local('toketrope.endpoint')}\""
+        buildConfigField 'String', 'TOKEN', "\"${local('toketrope.token')}\""
+    }
+
+    signingConfigs {
+        release {
+            if (local('toketrope.storeFile')) {
+                storeFile file(local('toketrope.storeFile'))
+                storePassword local('toketrope.storePassword')
+                keyAlias local('toketrope.keyAlias')
+                keyPassword local('toketrope.keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Reliable background delivery with retry/backoff across connectivity loss and reboots.
+    implementation 'androidx.work:work-runtime:2.10.5'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}

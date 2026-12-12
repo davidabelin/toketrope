@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="charcoal">#121513</color>
+    <color name="charcoal_raised">#1A1F1B</color>
+    <color name="forest">#1F3D2B</color>
+    <color name="forest_deep">#142A1E</color>
+    <color name="forest_edge">#2E5A40</color>
+    <color name="sage">#9DB8A4</color>
+    <color name="sage_dim">#6F8878</color>
+    <color name="ring">#7FA58B</color>
+    <color name="ink">#E8ECE8</color>
+    <color name="ripple">#33B9D2BF</color>
+    <color name="ic_launcher_background">#1B3326</color>
+</resources>

@@ -55,7 +55,7 @@ function doPost(e) {
     // count once more, which is visible in the sheet, whereas the reverse order could
     // silently lose a tap.
     const result = increment(tap);
-    result.at = Date.now();
+    result.recordedAt = Date.now();
     props.setProperty(key, JSON.stringify(result));
     pruneDedupe(props);
     return reply(Object.assign({ ok: true, duplicate: false }, result));
@@ -232,7 +232,7 @@ function pruneDedupe(props) {
   for (const key in all) {
     if (!key.startsWith(DEDUPE_PREFIX)) continue;
     let at = 0;
-    try { at = JSON.parse(all[key]).at || 0; } catch (err) { /* malformed: drop it */ }
+    try { at = JSON.parse(all[key]).recordedAt || 0; } catch (err) { /* malformed: drop it */ }
     if (at < cutoff) props.deleteProperty(key);
   }
 }

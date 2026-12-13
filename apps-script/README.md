@@ -22,7 +22,7 @@ Takes a few minutes. Done once; redeploy only if `Code.gs` changes.
 
    ```powershell
    $body = '{"token":"TOKEN","id":"test-0001","date":"2026-12-12","hour":21,"at":0}'
-   curl.exe -sS -L -X POST -H "Content-Type: application/json" --data $body "URL"
+   curl.exe -sS -L -H "Content-Type: application/json" --data $body "URL"
    ```
 
    Remove the test increment from the sheet afterwards (or pick a cell you don't mind).
